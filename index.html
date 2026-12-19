@@ -55,7 +55,7 @@ const plants=[
 function render(){let q=document.getElementById('search').value.trim().toLowerCase(),c=document.getElementById('filter').value;let list=plants.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!c||p.cat===c));document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="pbody"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="price">${p.price}</div><button class="order" onclick="orderPlant('${p.name}')">অর্ডার / দাম জানুন</button></div></article>`).join('')||'<p>কোনো গাছ পাওয়া যায়নি।</p>'}
 function choose(c){document.getElementById('filter').value=c;setTimeout(render,100)}
 // অর্ডার চালু করতে নিচের নম্বরে আপনার WhatsApp নম্বর বসান: বাংলাদেশের কান্ট্রি কোডসহ, + ছাড়া।
-const WHATSAPP_NUMBER='8801XXXXXXXXX';
+const WHATSAPP_NUMBER='8801855782318';
 function send(msg){if(WHATSAPP_NUMBER.includes('X')){alert('WhatsApp অর্ডার চালু করতে ওয়েবসাইটের কোডে WHATSAPP_NUMBER-এ আপনার নম্বর বসাতে হবে। আপাতত যোগাযোগের তথ্য যোগ করুন।');return}window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank')}
 function orderPlant(n){send('আমি '+n+' গাছের চারা নিতে চাই। দাম ও ডেলিভারি জানাবেন।')}
 function orderGeneral(){send('Green Garden BD থেকে গাছের চারা সম্পর্কে জানতে চাই।')}
